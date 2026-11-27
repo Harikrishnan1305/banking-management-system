@@ -10,35 +10,31 @@ import java.util.*;
 public class AccountController {
 
 	@Autowired
-	AccountService as;
+	private AccountService accountService;
 	
 	@PostMapping("/addaccount")
-	public Account get1(@RequestBody Account ac) {
-		return as.createaccount(ac);
+	public Account createAccount(@RequestBody Account ac) {
+		return accountService.createaccount(ac);
 	}
 	
-	
 	@GetMapping("/viewall")
-	public List<Account> get2(){
-		return as.getallaccount();
+	public List<Account> getAllAccounts() {
+		return accountService.getallaccount();
 	}
 	
 	@GetMapping("/particularAC/{id}")
-	public Account get3(@PathVariable int id) {
-		return as.getpartaccount(id);
+	public Account getAccountById(@PathVariable int id) {
+		return accountService.getpartaccount(id);
 	}
 	
 	@PutMapping("/depositamount/{id}/{amount}")
-	public Account get4(
-	        @PathVariable int id,
-	        @PathVariable double amount) {
-
-	    return as.deposit(id, amount);
+	public Account depositAmount(@PathVariable int id, @PathVariable double amount) {
+		return accountService.deposit(id, amount);
 	}
 	
 	@PutMapping("/withdrawamount/{id}/{amount}")
-	public Account get5(@PathVariable int id,@PathVariable double amount) {
-		return as.withdraw(id, amount);
+	public Account withdrawAmount(@PathVariable int id, @PathVariable double amount) {
+		return accountService.withdraw(id, amount);
 	}
 	
 }
